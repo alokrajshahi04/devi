@@ -16,9 +16,11 @@ export function PlaygroundCta() {
               The demo is scripted. This one&apos;s real.
             </h2>
             <p className="mt-5 max-w-xl text-pretty text-lg text-ink/65">
-              Paste your project context — Notion, journal, recent commits,
-              what you&apos;re avoiding. Add your OpenRouter key. Talk to a
-              real Devi powered by a real LLM. We never see a word.
+              Connect your Notion + GitHub (BYO tokens, stored in your
+              browser only). Add your OpenRouter key. Talk to a real Devi
+              powered by a real LLM. She reads your project, remembers
+              what you said last week, and is honest about what
+              you&apos;re avoiding.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" variant="default">
@@ -44,23 +46,23 @@ export function PlaygroundCta() {
               <li className="flex gap-3">
                 <span className="font-mono text-[11px] text-gold-600">01</span>
                 <span>
-                  Get a free key at{" "}
+                  Connect Notion + GitHub with your own tokens. Or skip
+                  this and just paste context.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span className="font-mono text-[11px] text-gold-600">02</span>
+                <span>
+                  Add your{" "}
                   <a
                     href="https://openrouter.ai"
                     target="_blank"
                     rel="noreferrer"
                     className="text-cosmic underline-offset-4 hover:underline"
                   >
-                    openrouter.ai
-                  </a>
-                  . One key, every model.
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <span className="font-mono text-[11px] text-gold-600">02</span>
-                <span>
-                  Paste your project context — anything. Notion pages, your
-                  founder journal, recent commits.
+                    OpenRouter
+                  </a>{" "}
+                  key. One key, every model.
                 </span>
               </li>
               <li className="flex gap-3">

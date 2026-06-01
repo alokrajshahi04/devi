@@ -95,6 +95,30 @@ If your positioning is generic, your distribution will be too.
 
 ${SITE_HASHTAGS.join(" ")}`,
   },
+  {
+    slug: "week-2-skills-system",
+    date: new Date().toISOString().slice(0, 10),
+    kind: "ship",
+    title: "Week 2. Built a skills system so she can actually help.",
+    body: [
+      "A 'skill' is a focused prompt module. When you ask about reels, she loads a Reels skill with the specific tools and posting times. When you ask about strategy, she loads a Strategy skill with frameworks and sharp questions. When you mention being stuck, she loads an Avoidance skill that doesn't try to motivate you — just sees you.",
+      "Six skills right now: motivation (always on), reels, strategy, dev, launch, avoidance. They activate based on keyword patterns. The prompt stays small but the knowledge is deep.",
+      "The big change: she's no longer generic. She has opinions. She knows about CapCut and Descript and BestTime and Linear's auto-triage. She can name a founder trap when she sees one. She can suggest a smaller next step when you're overwhelmed.",
+      "Also added: Notion + GitHub connectors (paste a token, she reads your project). It's still BYO keys, but now it's BYO LLM key + Notion token + GitHub token. All stored in your browser. We see nothing.",
+      "Next week: mobile polish and the first paid tier test.",
+    ],
+    igCaption: `Week 2 of building Devi.
+
+Built a skills system. When you ask about reels, she loads the Reels skill (CapCut, Descript, posting times). When you mention being stuck, she loads Avoidance — no motivation, just sees you.
+
+Six skills. Always-on motivation, plus contextual: reels, strategy, dev, launch, avoidance.
+
+Also: Notion + GitHub connectors. Paste a token, she reads your project. BYO LLM + Notion + GitHub keys. We see nothing.
+
+She's not generic anymore. She has opinions.
+
+${SITE_HASHTAGS.join(" ")}`,
+  },
 ];
 
 const KIND_META = {

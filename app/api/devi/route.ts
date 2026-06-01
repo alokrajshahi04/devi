@@ -40,7 +40,14 @@ export async function POST(req: Request) {
   const tier = forceStrong || isStrategyQuestion(message) ? "strong" : "cheap";
   const model = pickModel(tier);
 
-  const systemPrompt = buildDeviPrompt(context ?? "");
+  const systemPrompt = buildDeviPrompt(
+    context ?? "",
+    message,
+    (history ?? []).map((m) => ({
+      role: m.role as "user" | "assistant",
+      content: m.content,
+    }))
+  );
 
   const messages = [
     { role: "system" as const, content: systemPrompt },
