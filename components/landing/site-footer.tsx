@@ -58,6 +58,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/playground" className="hover:text-ink">
+                  Playground
+                </Link>
+              </li>
+              <li>
                 <Link href="/#waitlist" className="hover:text-ink">
                   Join the waitlist
                 </Link>

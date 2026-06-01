@@ -12,9 +12,9 @@ import { SITE } from "@/lib/site";
 const NAV = [
   { label: "How it works", href: "/#how" },
   { label: "See Devi", href: "/#checkins" },
-  { label: "Try the demo", href: "/demo" },
-  { label: "Building log", href: "/building" },
-  { label: "Press", href: "/press" },
+  { label: "Demo", href: "/demo" },
+  { label: "Playground", href: "/playground" },
+  { label: "Build log", href: "/building" },
 ];
 
 export function SiteHeader() {
@@ -65,7 +65,7 @@ export function SiteHeader() {
             <Instagram className="h-4 w-4" />
           </a>
           <Button asChild variant="ghost" size="sm">
-            <Link href="/demo">Try demo</Link>
+            <Link href="/playground">Playground</Link>
           </Button>
           <Button asChild variant="default" size="sm">
             <Link href="/#waitlist">Join waitlist</Link>
@@ -106,8 +106,8 @@ export function SiteHeader() {
                 Follow on Instagram
               </a>
               <Button asChild variant="outline" size="sm">
-                <Link href="/demo" onClick={() => setOpen(false)}>
-                  Try the demo
+                <Link href="/playground" onClick={() => setOpen(false)}>
+                  Playground
                 </Link>
               </Button>
               <Button asChild variant="default" size="sm">

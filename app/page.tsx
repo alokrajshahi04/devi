@@ -6,6 +6,7 @@ import { Problem } from "@/components/landing/problem";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { Checkins } from "@/components/landing/checkins";
 import { VoiceMoment } from "@/components/landing/voice-moment";
+import { PlaygroundCta } from "@/components/landing/playground-cta";
 import { OpenSource } from "@/components/landing/open-source";
 import { Faq } from "@/components/landing/faq";
 import { Waitlist } from "@/components/landing/waitlist";
@@ -21,6 +22,7 @@ export default function HomePage() {
         <HowItWorks />
         <Checkins />
         <VoiceMoment />
+        <PlaygroundCta />
         <OpenSource />
         <Faq />
         <Waitlist />
