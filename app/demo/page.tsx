@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 
 export default function DemoPage() {
   return (
-    <div className="min-h-screen bg-cream">
-      <div className="fixed inset-x-0 top-0 z-50 border-b border-cosmic/5 bg-cream/85 backdrop-blur-xl">
-        <div className="container flex h-16 items-center justify-between">
+    <div className="flex h-screen flex-col overflow-hidden bg-cream">
+      <header className="z-10 h-16 shrink-0 border-b border-cosmic/5 bg-cream/85 backdrop-blur-xl">
+        <div className="container flex h-full items-center justify-between">
           <Button asChild variant="ghost" size="sm">
             <Link href="/">
               <ArrowLeft className="h-4 w-4" />
@@ -35,8 +35,8 @@ export default function DemoPage() {
             <Link href="/#waitlist">Join waitlist</Link>
           </Button>
         </div>
-      </div>
-      <div className="pt-16">
+      </header>
+      <div className="min-h-0 flex-1">
         <ChatDemo />
       </div>
     </div>

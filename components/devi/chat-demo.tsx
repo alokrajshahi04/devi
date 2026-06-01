@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Mic, MicOff, Volume2 } from "lucide-react";
+import { Send, MicOff, Volume2 } from "lucide-react";
 
 import { DeviOrb } from "@/components/devi/devi-orb";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { DEMO_CONVERSATION, DEMO_QUICK_PROMPTS } from "@/lib/mock-data";
 
-type Msg = { id: string; role: "devi" | "user"; content: string; contextChips?: string[] };
+type Msg = {
+  id: string;
+  role: "devi" | "user";
+  content: string;
+  contextChips?: string[];
+};
 
 const SCRIPTED_REPLIES: Record<string, { content: string; chips: string[] }> = {
   "what am i avoiding?": {
@@ -109,9 +114,9 @@ export function ChatDemo() {
   };
 
   return (
-    <div className="grid h-[calc(100vh-4rem)] grid-cols-1 overflow-hidden md:grid-cols-[1fr_1.4fr]">
+    <div className="grid h-full min-h-0 grid-cols-1 overflow-hidden md:grid-cols-[1fr_1.4fr]">
       {/* Orb column */}
-      <div className="relative flex flex-col items-center justify-center border-b border-cosmic/5 bg-cosmic p-8 text-cream md:border-b-0 md:border-r">
+      <aside className="relative flex min-h-0 flex-col items-center justify-center overflow-hidden border-b border-cosmic/5 bg-cosmic p-6 text-cream md:border-b-0 md:border-r md:p-8">
         <div
           className="absolute inset-0 opacity-[0.05]"
           style={{
@@ -121,16 +126,14 @@ export function ChatDemo() {
           }}
           aria-hidden
         />
-        <div className="relative">
-          <DeviOrb
-            size={300}
-            speaking={speaking}
-            listening={!speaking && !thinking}
-          />
-        </div>
-        <div className="relative mt-8 text-center">
-          <p className="font-serif text-3xl tracking-tight">Devi</p>
-          <p className="mt-1.5 text-sm text-cream/60">
+        <DeviOrb
+          size={260}
+          speaking={speaking}
+          listening={!speaking && !thinking}
+        />
+        <div className="mt-6 text-center md:mt-8">
+          <p className="font-serif text-2xl tracking-tight md:text-3xl">Devi</p>
+          <p className="mt-1 text-xs text-cream/60 md:mt-1.5 md:text-sm">
             {speaking
               ? "Speaking..."
               : thinking
@@ -138,7 +141,7 @@ export function ChatDemo() {
               : "Listening. Ask me anything."}
           </p>
         </div>
-        <div className="relative mt-8 flex items-center gap-2">
+        <div className="mt-5 flex items-center gap-2 md:mt-8">
           {speaking ? (
             <Button
               onClick={stopSpeaking}
@@ -151,7 +154,9 @@ export function ChatDemo() {
           ) : (
             <Button
               onClick={() => {
-                const lastDevi = [...messages].reverse().find((m) => m.role === "devi");
+                const lastDevi = [...messages]
+                  .reverse()
+                  .find((m) => m.role === "devi");
                 if (lastDevi) speak(lastDevi.content);
               }}
               variant="outline"
@@ -163,13 +168,13 @@ export function ChatDemo() {
             </Button>
           )}
         </div>
-      </div>
+      </aside>
 
       {/* Chat column */}
-      <div className="flex flex-col bg-cream/30">
+      <section className="flex min-h-0 flex-col bg-cream/30">
         <div
           ref={scrollRef}
-          className="flex-1 overflow-y-auto px-5 py-8 md:px-10"
+          className="min-h-0 flex-1 overflow-y-auto px-5 py-6 md:px-10 md:py-8"
         >
           <div className="mx-auto max-w-2xl space-y-6">
             {messages.map((m) => (
@@ -235,10 +240,10 @@ export function ChatDemo() {
           </div>
         </div>
 
-        {/* Input area */}
-        <div className="border-t border-cosmic/5 bg-cream/60 px-5 py-4 backdrop-blur md:px-10">
+        {/* Input area — always pinned to the bottom of the chat column */}
+        <div className="shrink-0 border-t border-cosmic/5 bg-cream/60 px-5 py-3 backdrop-blur md:px-10 md:py-4">
           <div className="mx-auto max-w-2xl">
-            <div className="mb-3 flex flex-wrap gap-1.5">
+            <div className="mb-2 flex flex-wrap gap-1.5 md:mb-3">
               {DEMO_QUICK_PROMPTS.map((p) => (
                 <button
                   key={p}
@@ -261,24 +266,24 @@ export function ChatDemo() {
                   }
                 }}
                 placeholder="Ask Devi anything about your project..."
-                className="min-h-[52px] resize-none"
+                className="min-h-[48px] resize-none md:min-h-[52px]"
                 rows={1}
               />
               <Button
                 onClick={() => handleSend()}
                 disabled={!input.trim() || thinking}
                 size="icon"
-                className="h-[52px] w-[52px] shrink-0"
+                className="h-[48px] w-[48px] shrink-0 md:h-[52px] md:w-[52px]"
               >
                 <Send className="h-4 w-4" />
               </Button>
             </div>
-            <p className="mt-2 text-[11px] text-ink/40">
+            <p className="mt-1.5 hidden text-[11px] text-ink/40 md:block">
               Demo mode · scripted replies. The real Devi pulls live data from your connected accounts.
             </p>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
