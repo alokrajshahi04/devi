@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause, Volume2 } from "lucide-react";
 
@@ -18,9 +18,10 @@ const VOICE_LINE =
 
 export function VoiceMoment() {
   const [speaking, setSpeaking] = useState(false);
-  const [supported] = useState(
-    typeof window !== "undefined" && "speechSynthesis" in window
-  );
+  const [supported, setSupported] = useState(false);
+  useEffect(() => {
+    setSupported("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
+  }, []);
 
   const handlePlay = () => {
     if (!supported) return;
@@ -82,6 +83,7 @@ export function VoiceMoment() {
               <div className="mt-5 flex items-center gap-3">
                 <Button
                   onClick={handlePlay}
+                  disabled={!supported}
                   size="lg"
                   variant={speaking ? "gold" : "default"}
                   className="rounded-full px-6"
@@ -119,8 +121,7 @@ export function VoiceMoment() {
               <div className="mt-5 flex items-center gap-2 border-t border-cosmic/5 pt-4 text-xs text-ink/50">
                 <Volume2 className="h-3.5 w-3.5" />
                 <span>
-                  In the real product this is ElevenLabs streaming with your
-                  own voice. We pay ~$0.02 per minute.
+                  This demo uses your browser’s speech synthesizer to read a scripted check-in.
                 </span>
               </div>
             </div>

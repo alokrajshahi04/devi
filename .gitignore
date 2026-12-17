@@ -43,4 +43,5 @@ next-env.d.ts
 
 # data / logs
 /data/local-waitlist.json
+/data/local-waitlist.json.*.tmp
 *.log

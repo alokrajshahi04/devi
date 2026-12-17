@@ -70,7 +70,7 @@ Shipped: landing page, waitlist, interactive demo, brand, positioning.
 
 Stuck on: making the voice playback work in Safari. Web Speech API is rough.
 
-487 founders on the waitlist already. Didn't expect that. Building fast.
+Next: learning from founders trying the demo.
 
 ${SITE.hashtags.join(" ")}`,
   },

@@ -58,7 +58,7 @@ export function Hero() {
             </div>
 
             <p className="mt-5 text-xs text-ink/45">
-              487 solo founders in line · launching in private beta this month
+              Private beta · try the interactive demo without signing up
             </p>
           </motion.div>
 

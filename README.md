@@ -24,9 +24,9 @@ npm run dev
 # → http://localhost:3000
 ```
 
-That's it. The waitlist works without any backend setup — emails get appended to `data/local-waitlist.json`.
+That's it. With both Supabase variables unset, the single-process dev server stores normalized, deduplicated signups in `data/local-waitlist.json`. Production requires durable Supabase storage. If it is unavailable, the form reports an error rather than claiming success. The endpoint stores addresses; it does not send confirmation email. Use only fictional addresses in development.
 
-## Connect Supabase (optional, for production)
+## Connect Supabase (required for production)
 
 1. Create a Supabase project
 2. Run the SQL in [`supabase/schema.sql`](./supabase/schema.sql) in the SQL editor
@@ -34,7 +34,9 @@ That's it. The waitlist works without any backend setup — emails get appended 
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
-4. Redeploy
+4. Verify the service role is server-only and enable row-level security before collecting addresses. Test a duplicate and a fresh signup before releasing.
+
+Run `node --test tests/waitlist.test.cjs` after installing dependencies to check the route with isolated fixtures.
 
 ## Connect LLM + Voice (next phase)
 

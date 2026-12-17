@@ -1,6 +1,5 @@
 -- Supabase schema for Devi. Run this in your Supabase SQL editor.
--- The app works without Supabase (falls back to a local JSON file)
--- but you'll want this for production.
+-- The local file is development-only. Production needs this durable store.
 
 create table if not exists public.waitlist (
   id bigserial primary key,
@@ -38,7 +37,7 @@ create table if not exists public.conversations (
 create index if not exists conversations_user_id_created_at_idx
   on public.conversations (user_id, created_at desc);
 
--- RLS — turn on when you wire auth.
--- alter table public.waitlist enable row level security;
+-- Only the server-side service role should access waitlist addresses.
+alter table public.waitlist enable row level security;
 -- alter table public.connections enable row level security;
 -- alter table public.conversations enable row level security;

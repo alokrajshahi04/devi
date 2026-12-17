@@ -13,7 +13,6 @@ export function Waitlist() {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
   const [errorMsg, setErrorMsg] = useState("");
-  const [count, setCount] = useState<number | null>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,7 +31,7 @@ export function Waitlist() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong");
-      setCount(data.count);
+      setEmail("");
       setState("success");
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong");
@@ -63,15 +62,15 @@ export function Waitlist() {
               Stop building alone.
             </h2>
             <p className="mt-5 max-w-xl text-pretty text-lg text-cream/75">
-              Join 487 solo founders in line. Private beta invites roll out
-              weekly. We&apos;ll never spam — and we&apos;ll never share your
-              email.
+              Leave your email to request early access to Devi.
+              This form saves your address for beta updates.
             </p>
 
             <AnimatePresence mode="wait">
               {state === "success" ? (
                 <motion.div
                   key="success"
+                  role="status"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -85,8 +84,7 @@ export function Waitlist() {
                       You&apos;re in.
                     </p>
                     <p className="mt-0.5 text-sm text-cream/70">
-                      You&apos;re #{count ?? "—"} on the list. Check your
-                      inbox for a note from Devi.
+                      Your email is on the waitlist. No further action is needed.
                     </p>
                   </div>
                 </motion.div>
@@ -101,6 +99,8 @@ export function Waitlist() {
                 >
                   <Input
                     type="email"
+                    aria-label="Email for early access"
+                    maxLength={254}
                     inputMode="email"
                     autoComplete="email"
                     required
@@ -137,7 +137,7 @@ export function Waitlist() {
             </AnimatePresence>
 
             {state === "error" && errorMsg && (
-              <p className="mt-3 text-sm text-gold-300">{errorMsg}</p>
+              <p role="alert" className="mt-3 text-sm text-gold-300">{errorMsg}</p>
             )}
 
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-cream/50">

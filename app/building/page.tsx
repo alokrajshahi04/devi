@@ -32,15 +32,13 @@ const ENTRIES: Entry[] = [
       "I've lived it. Three side projects died because the only person who knew about them was me.",
       "ChatGPT can't help because it's reactive — you have to go to it. The right answer is usually the one you don't think to ask for. That's the whole point of a partner.",
       "So I'm building Devi. She reads my Notion, watches my GitHub, and talks to me like a real partner. Open source. BYO keys. Built for the lonely builders.",
-      "Landing page is live. Waitlist is open. 487 signups already, which I didn't expect. If you're a solo founder who's tired of building alone — link in bio.",
+      "Landing page is live. Waitlist is open. If you're a solo founder who's tired of building alone — link in bio.",
     ],
     igCaption: `Day 1 of building Devi.
 
 Solo founders quit because of loneliness, not because of work. The motivation breaks. The nights get long. The vision blurs.
 
 I'm building the AI co-founder I wished existed: reads your Notion, watches your GitHub, talks to you like a real partner. Open source. BYO keys.
-
-487 signups on day 1. Didn't expect that.
 
 Waitlist in bio.
 
@@ -53,14 +51,14 @@ ${SITE_HASHTAGS.join(" ")}`,
     title: "Week 1, shipped.",
     body: [
       "Landing page. Waitlist. Interactive chat demo. Brand. Positioning. Press kit. Building log (you're reading it).",
-      "Everything works without a backend — the waitlist falls back to a local JSON file if Supabase isn't connected. The demo runs scripted replies so you can feel what Devi will be like, even before the LLM is wired up.",
+      "In development, the waitlist can use a local JSON file. Production requires Supabase. The demo runs scripted replies so you can feel what Devi will be like, even before the LLM is wired up.",
       "The thing I'm proudest of: the voice moment. Click 'Hear Devi' on the home page and she actually talks to you. Web Speech API in the browser. ElevenLabs in production. Same UX.",
       "Next week: Notion + GitHub OAuth, the actual ingest pipeline. That's where it gets real.",
     ],
     igCaption: `Week 1 of building Devi. Shipped:
 
 → Landing page
-→ Waitlist (487 signups)
+→ Waitlist
 → Interactive demo
 → Brand + positioning
 → Press kit

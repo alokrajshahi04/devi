@@ -11,13 +11,13 @@ export const SITE = {
     // TODO: replace with your real handle when you have it.
     // instagram: "https://instagram.com/yourhandle",
     twitter: "https://twitter.com/devi_ai",
-    github: "https://github.com/devi-ai/devi",
+    github: "https://github.com/alokrajshahi04/devi",
     linkedin: "https://linkedin.com/company/devi-ai",
   },
   founder: {
     name: "Alok R.", // TODO: your name
     handle: "@devi.ai", // TODO: your IG handle
-    bio: "Solo founder building Devi. Previously [your background]. Lives in the lonely zone of building alone and decided to build his way out.",
+    bio: "Building Devi to help independent founders turn unfinished work into concrete next steps.",
   },
   hashtags: [
     "#buildinpublic",

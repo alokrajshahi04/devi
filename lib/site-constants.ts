@@ -9,7 +9,7 @@ export const SITE = {
   social: {
     instagram: "https://instagram.com/devi.ai",
     twitter: "https://twitter.com/devi_ai",
-    github: "https://github.com/devi-ai/devi",
+    github: "https://github.com/alokrajshahi04/devi",
     linkedin: "https://linkedin.com/company/devi-ai",
   },
   founder: {
